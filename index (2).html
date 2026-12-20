@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>کافی شاپ | Cafe Menu</title>
+<meta name="claude:search" content="Bilingual Persian and English cafe menu website. Browse tea house, hot bar coffee, shakes, cold drinks and desserts with prices, one section at a time. Dark green and gold look like a classic cafe menu.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1a15;--card:#16241d;--gold:#d9b46a;--text:#f4ecd8;--mute:#a9b3a8;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0,#1d3228,var(--bg) 60%);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}
+header{text-align:center;padding:28px 16px 12px}
+header h1{margin:0;font-size:2rem;font-weight:800;color:var(--gold)}
+header p{margin:4px 0 0;color:var(--mute);font-size:.95rem;direction:ltr}
+.orn{color:var(--gold);letter-spacing:6px;font-size:.8rem;margin-top:6px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(15,26,21,.92);backdrop-filter:blur(6px);display:flex;gap:8px;overflow-x:auto;padding:10px 12px;border-bottom:1px solid #2a3d33}
+nav button{flex:none;font:inherit;background:transparent;color:var(--text);border:1px solid #3a5245;border-radius:999px;padding:6px 16px;cursor:pointer;text-align:center;line-height:1.3}
+nav button small{display:block;font-size:.68rem;color:var(--mute);direction:ltr}
+nav button.on{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+nav button.on small{color:#4a3c14}
+main{max-width:720px;margin:0 auto;padding:16px 14px 30px}
+h2{margin:6px 0 14px;font-size:1.4rem;color:var(--gold);display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #3a5245;padding-bottom:8px}
+h2 span{font-size:.9rem;color:var(--mute);direction:ltr;font-weight:400}
+.item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid #243a2f;border-radius:16px;padding:10px 12px;margin-bottom:10px}
+.ic{flex:none;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2c4538,#13211a);display:grid;place-items:center;border:1px solid #3a5245}
+.ic svg{width:42px;height:42px}
+.nm{flex:1;min-width:0}
+.nm b{display:block;font-size:1.05rem;font-weight:600}
+.nm i{display:block;font-style:normal;font-size:.8rem;color:var(--mute);direction:ltr;text-align:right}
+.pr{flex:none;text-align:center;color:var(--gold);font-weight:800;font-size:1.15rem;line-height:1.1}
+.pr small{display:block;font-size:.6rem;font-weight:400;color:var(--mute)}
+footer{text-align:center;color:var(--mute);padding:10px 16px 30px;font-size:.9rem;border-top:1px solid #243a2f;max-width:720px;margin:0 auto}
+footer b{color:var(--gold)}
+</style>
+</head>
+<body>
+<header>
+<h1>کافی شاپ</h1>
+<p>Cafe Menu</p>
+<div class="orn">✦ ✦ ✦</div>
+</header>
+<nav id="tabs"></nav>
+<main id="list"></main>
+<footer>
+<div>اینستاگرام / Instagram: <b dir="ltr">@Coffee_hotell</b></div>
+<div>شماره داخلی کافی شاپ / Cafe extension: <b>۱۸۵</b></div>
+<div style="margin-top:6px;font-size:.78rem">قیمت‌ها به هزار تومان / Prices in thousand Toman</div>
+</footer>
+<script>
+var fa=function(s){return String(s).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})};
+var I={
+cup:function(c){return '<svg viewBox="0 0 64 64"><path d="M22 10c-3 4 3 6 0 10M32 8c-3 4 3 6 0 10" stroke="#d9d4c0" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".6"/><path d="M12 24h32v10a16 16 0 0 1-16 16 16 16 0 0 1-16-16z" fill="#f4ecd8"/><path d="M12 24h32v6H12z" fill="'+c+'"/><path d="M44 27h4a6 6 0 0 1 0 12h-5" fill="none" stroke="#f4ecd8" stroke-width="4"/><ellipse cx="28" cy="55" rx="20" ry="3" fill="#d9b46a"/></svg>'},
+shake:function(c){return '<svg viewBox="0 0 64 64"><path d="M40 4L36 24" stroke="#e8e0c8" stroke-width="3" stroke-linecap="round"/><path d="M16 20h32l-4 38H20z" fill="'+c+'"/><path d="M16 20h32l-.7 8H16.7z" fill="#fff8e6" opacity=".85"/><ellipse cx="32" cy="19" rx="17" ry="5" fill="#fff8e6"/><circle cx="32" cy="14" r="4" fill="#d94a4a"/></svg>'},
+juice:function(c){return '<svg viewBox="0 0 64 64"><path d="M16 16h32l-4 42H20z" fill="'+c+'"/><path d="M16 16h32l-.9 10H16.9z" fill="#fff" opacity=".25"/><circle cx="48" cy="16" r="9" fill="#f59a23"/><circle cx="48" cy="16" r="6" fill="#ffd27a"/><path d="M42 6l5 6" stroke="#e8e0c8" stroke-width="3" stroke-linecap="round"/></svg>'},
+tea:function(c){return '<svg viewBox="0 0 64 64"><path d="M20 14c-3 4 3 6 0 10M30 12c-3 4 3 6 0 10" stroke="#d9d4c0" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".6"/><path d="M16 26h26c0 14-3 24-13 24S16 40 16 26z" fill="'+c+'" opacity=".95"/><path d="M16 26h26" stroke="#f4ecd8" stroke-width="3"/><ellipse cx="29" cy="53" rx="19" ry="3.5" fill="#d9b46a"/></svg>'},
+cake:function(c){return '<svg viewBox="0 0 64 64"><path d="M8 46V30l48-12v28z" fill="'+c+'"/><path d="M8 30l48-12v7L8 37z" fill="#fff4dc"/><path d="M8 46l48 0v4H8z" fill="#d9b46a"/><circle cx="50" cy="13" r="5" fill="#d94a4a"/></svg>'},
+ice:function(c){return '<svg viewBox="0 0 64 64"><path d="M20 30h24L32 60z" fill="#d9a35c"/><path d="M26 36l6 12M36 36l-6 12" stroke="#b27d3c" stroke-width="2"/><circle cx="32" cy="22" r="14" fill="'+c+'"/><circle cx="32" cy="9" r="4" fill="#d94a4a"/></svg>'},
+cookie:function(c){return '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="'+c+'"/><g fill="#6b3e26"><circle cx="24" cy="24" r="3"/><circle cx="40" cy="26" r="3"/><circle cx="30" cy="38" r="3"/><circle cx="42" cy="40" r="2.5"/><circle cx="21" cy="38" r="2"/></g></svg>'}
+};
+var D=[
+{id:"tea",fa:"منو چای خانه",en:"Tea House",it:[
+["چای دمی کمر باریک","Kamar Barik Brewed Tea",120,"tea","#a8431f"],
+["چای دمی لیوانی","Brewed Tea (Glass)",150,"tea","#b5521f"],
+["دم‌نوش آرامش","Aramesh (Calm) Herbal Infusion",200,"tea","#9bb35a"],
+["دم‌نوش بهار نارنج","Bitter Orange Blossom Infusion",190,"tea","#e0b84a"],
+["دم‌نوش به","Quince Infusion",190,"tea","#d99a3a"],
+["دم‌نوش گل گاوزبان","Borage Infusion",190,"tea","#a06ac4"],
+["دم‌نوش سیب دارچین","Apple Cinnamon Infusion",220,"tea","#c2692f"],
+["چای ماسالا","Masala Tea",200,"cup","#c98b4a"],
+["سرویس","Service Charge",100,"tea","#d9b46a"]]},
+{id:"hot",fa:"بارگرم",en:"Hot Bar",it:[
+["اسپرسو سینگل","Single Espresso",150,"cup","#4a2a17"],
+["اسپرسو دبل","Double Espresso",175,"cup","#3b2012"],
+["لته","Latte",250,"cup","#c9a27a"],
+["آمریکانو","Americano",195,"cup","#5a3520"],
+["موکا","Mocha",295,"cup","#7a4a2c"],
+["کارامل ماکیاتو","Caramel Macchiato",300,"cup","#d08a3c"],
+["هات چاکلت","Hot Chocolate",290,"cup","#5c2f1d"],
+["کاپوچینو","Cappuccino",290,"cup","#b8875a"],
+["چای کرک","Chai Karak",290,"cup","#c2813f"]]},
+{id:"shake",fa:"شیک",en:"Shakes",it:[
+["شیک وانیل","Vanilla Shake",350,"shake","#f3e2b3"],
+["شیک شکلات","Chocolate Shake",360,"shake","#6b3e26"],
+["شیک طالبی","Cantaloupe Shake",330,"shake","#f4a259"],
+["شیک موز","Banana Shake",360,"shake","#f6dc6b"],
+["شیک توت فرنگی","Strawberry Shake",350,"shake","#e8667c"],
+["شیک زعفران","Saffron Shake",370,"shake","#f0b429"],
+["شیک موز شکلات","Banana Chocolate Shake",350,"shake","#9a6a3a"],
+["شیک موز وانیل","Banana Vanilla Shake",370,"shake","#f0e08a"],
+["معجون مخصوص","House Special Blend",550,"shake","#b36adf"]]},
+{id:"cold",fa:"نوشیدنی سرد",en:"Cold Drinks",it:[
+["آفوگاتو دلار","Affogato Dollar",220,"cup","#7a4a2c"],
+["موهیتو","Mojito",270,"juice","#7ccf6a"],
+["شیر موز","Banana Milk",300,"juice","#f6e49a"],
+["شیر موز بستنی","Banana Milk with Ice Cream",350,"juice","#f6e49a"],
+["آب هویج","Carrot Juice",230,"juice","#f08a24"],
+["آب هویج بستنی","Carrot Juice with Ice Cream",320,"juice","#f08a24"],
+["آب پرتقال","Orange Juice",300,"juice","#f59a23"],
+["آب طالبی","Cantaloupe Juice",210,"juice","#f4a259"],
+["آب طالبی بستنی","Cantaloupe Juice with Ice Cream",300,"juice","#f4a259"],
+["آیس لته","Iced Latte",280,"juice","#c9a27a"],
+["آفوگاتو","Affogato",310,"cup","#6b3e26"],
+["آب میوه هاروز","Harooz Fruit Juice",350,"juice","#e0503a"]]},
+{id:"dessert",fa:"دسر",en:"Desserts",it:[
+["کیک روز","Cake of the Day",320,"cake","#8a4b2a"],
+["خشکار","Khoshkar (Gilan Pastry)",80,"cookie","#d9a35c"],
+["بستنی (هر اسکوپ)","Ice Cream (per scoop)",95,"ice","#f3e2b3"],
+["کلوچه فومن","Fouman Cookie",75,"cookie","#c98b4a"]]}
+];
+var tabs=document.getElementById('tabs'),list=document.getElementById('list');
+function show(i){
+ var s=D[i];
+ Array.prototype.forEach.call(tabs.children,function(b,k){b.className=k==i?'on':''});
+ list.innerHTML='<h2>'+s.fa+'<span>'+s.en+'</span></h2>'+s.it.map(function(x){
+  return '<div class="item"><div class="ic">'+I[x[3]](x[4])+'</div><div class="nm"><b>'+x[0]+'</b><i>'+x[1]+'</i></div><div class="pr">'+fa(x[2])+'<small>هزار تومان</small></div></div>';
+ }).join('');
+ window.scrollTo({top:0});
+}
+D.forEach(function(s,i){
+ var b=document.createElement('button');
+ b.innerHTML=s.fa+'<small>'+s.en+'</small>';
+ b.onclick=function(){show(i)};
+ tabs.appendChild(b);
+});
+show(0);
+</script>
+</body>
+</html>
